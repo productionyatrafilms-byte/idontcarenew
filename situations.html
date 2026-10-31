@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Situations</title>
+    <script src="./assets/js/enter.js"></script>
+    <link rel="stylesheet" href="./assets/plugins/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/situations.css">
+</head>
+
+<body id="body">
+
+    <div id="langSelect">
+        <div id="language">
+            <label><input type="radio" onclick="val('English')" name="lang" id="en" value="English">
+                <span>E</span>
+            </label>
+            <label><input type="radio" onclick="val('Hindi')" name="lang" id="hi" value="Hindi">
+                <span>H</span>
+            </label>
+            <label><input type="radio" onclick="val('Gujrati')" name="lang" id="gu" value="Gujrati">
+                <span>G</span>
+            </label>
+        </div>
+    </div>
+
+    <img class="page-bg" src="./assets/images/bg.png" alt="">
+
+    <a class="home-btn stage-item" href="./index.html"><img class="home-icon" src="./assets/images/home.png" alt="Home"></a>
+
+    <div class="main-container">
+        <div class="glow-layer"><div class="glow"></div></div>
+
+        <div class="stage">
+            <img class="stage-spacer" src="./assets/images/stage-spacer-situations.png" alt="">
+
+            <div class="left-group">
+            <div class="video-frame"></div>
+            <div class="slider-window">
+                <div class="swiper situations-swiper">
+                    <div class="swiper-wrapper">
+                    </div>
+                </div>
+            </div>
+
+            <img class="btn-prev stage-item" src="./assets/images/prev.png" alt="Previous">
+            <img class="btn-next stage-item" src="./assets/images/next.png" alt="Next">
+
+            <div class="swiper-pagination"></div>
+            </div>
+
+            <div class="right-group">
+            <div class="situation-card"></div>
+            <div class="situation-card-inner"></div>
+            <div class="situation-text">
+                <p class="situation-title"></p>
+                <p class="situation-question"></p>
+            </div>
+            <div class="situation-tab"><span class="situation-tab-label"></span></div>
+
+            <div class="cloud cloud-grey" data-answer="wrong">
+                <img class="cloud-image cloud-image-idle" src="./assets/images/grey.png" alt="">
+                <img class="cloud-image cloud-image-picked" src="./assets/images/red.png" alt="">
+                <p class="cloud-text"></p>
+            </div>
+            <div class="cloud cloud-white" data-answer="correct">
+                <img class="cloud-image cloud-image-idle" src="./assets/images/white.png" alt="">
+                <img class="cloud-image cloud-image-picked" src="./assets/images/green.png" alt="">
+                <p class="cloud-text"></p>
+            </div>
+
+            </div>
+
+            <a class="side-tab side-tab-1" data-set="home" href="./situations.html?set=home"><span class="side-tab-circle">1</span><span class="side-tab-label"></span></a>
+            <a class="side-tab side-tab-2" data-set="school" href="./situations.html?set=school"><span class="side-tab-circle">2</span><span class="side-tab-label"></span></a>
+            <a class="side-tab side-tab-3" data-set="surroundings" href="./situations.html?set=surroundings"><span class="side-tab-circle">3</span><span class="side-tab-label"></span></a>
+        </div>
+    </div>
+
+    <script src="./assets/plugins/swiper/swiper-bundle.min.js"></script>
+    <script src="./assets/js/jquery-3.7.1.js"></script>
+    <script src="./assets/js/custom.js"></script>
+    <script src="./assets/js/data.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,433 @@
+@font-face {
+    font-family: "Baloo";
+    src: url("../../fonts/Baloo%20Regular%20400.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Devanagari";
+    src: url("../../fonts/ITFDevanagari.ttc") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Noto Sans Gujarati";
+    src: url("../../fonts/NotoSansGujarati-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.english {
+    font-family: "Baloo", sans-serif;
+}
+
+.hindi {
+    font-family: "Devanagari", sans-serif;
+}
+
+.gujrati {
+    font-family: "Noto Sans Gujarati", sans-serif;
+}
+
+:root {
+    --pink-inner: #ffc9e5;
+    --pink-outer: #efb2c2;
+    --yellow: #ffcf25;
+    --ink: #232230;
+    --white: #ffffff;
+    --ease: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: var(--pink-outer);
+    background-image: radial-gradient(ellipse 72.2vw 40.67vw at 50% 23.6vw, var(--pink-inner) 33.654%, var(--pink-outer) 76.442%);
+    background-repeat: no-repeat;
+}
+
+.stage-item {
+    transition: left var(--ease), top var(--ease), width var(--ease), transform var(--ease);
+}
+
+.page-bg {
+    object-fit: cover;
+    object-position: 50% 21.85%;
+}
+
+.glow-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+    left: 7.6vw;
+    bottom: -5.47vw;
+    width: 80.73vw;
+    aspect-ratio: 1550 / 1090;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    filter: blur(3.11vw);
+}
+
+/* ---------- ellipse: intro state is the shrug ellipse scaled by 0.784 ---------- */
+
+.ellipse-ring {
+    position: absolute;
+    left: 49.18%;
+    top: 49.84%;
+    width: 89.61%;
+    aspect-ratio: 1720.6 / 818.2;
+    border-radius: 50%;
+    background: var(--white);
+    border: 0.05vw solid var(--ink);
+    transform: translate(-50%, -50%) rotate(-3.97deg) scale(0.784);
+    transition: transform var(--ease);
+}
+
+.ellipse-fill {
+    position: absolute;
+    inset: 1.8vw;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 0.05vw solid var(--ink);
+}
+
+.is-shrug .ellipse-ring {
+    transform: translate(-50%, -50%) rotate(-4.66deg) scale(1);
+}
+
+/* ---------- headline: collapsed behind the face in the intro ---------- */
+
+.headline-idont {
+    left: 41.35%;
+    top: 43.60%;
+    width: 2.89%;
+    opacity: 0;
+}
+
+.headline-care {
+    left: 57.12%;
+    top: 37.19%;
+    width: 2.49%;
+    opacity: 0;
+}
+
+.is-shrug .headline-idont {
+    left: 8.73%;
+    top: 40.11%;
+    width: 27.79%;
+    opacity: 1;
+}
+
+.is-shrug .headline-care {
+    left: 62.38%;
+    top: 27.41%;
+    width: 21.1%;
+    opacity: 1;
+}
+
+/* ---------- boy + hands ---------- */
+
+.boy-body {
+    left: 34.42%;
+    top: 62.78%;
+    width: 30.1%;
+}
+
+.boy-face {
+    left: 39.14%;
+    top: 23.18%;
+    width: 21.35%;
+    transform-origin: 49.6% 100%;
+}
+
+.hand-right-clap {
+    left: 44.73%;
+    top: 59.73%;
+    width: 21.15%;
+}
+
+.hand-left-clap {
+    left: 34.26%;
+    top: 58.90%;
+    width: 15.78%;
+}
+
+.hand-right-shrug {
+    left: 55.72%;
+    top: 56.81%;
+    width: 21.77%;
+    opacity: 0;
+}
+
+.hand-left-shrug {
+    left: 23.02%;
+    top: 62.93%;
+    width: 18.8%;
+    opacity: 0;
+}
+
+.is-shrug .boy-face {
+    transform: rotate(5.3deg);
+}
+
+/* ---------- hands: wipe like windscreen wipers ----------
+   Each shrug hand starts in the intro pose (translated and rotated about its
+   sleeve) and swings to 0. The swap with the clap hand is a hard cut, no fade:
+   going in the clap hand hides at once; coming back it returns after the swing. */
+
+.hand-left-clap,
+.hand-right-clap {
+    transition: opacity 0s linear 0.8s;
+}
+
+.is-shrug .hand-left-clap,
+.is-shrug .hand-right-clap {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0s;
+}
+
+.hand-left-shrug {
+    transform-origin: 81.3% 79.3%;
+    transform: rotate(85deg);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s linear 0.8s;
+}
+
+.hand-right-shrug {
+    transform-origin: 29% 81.4%;
+    transform: rotate(-94deg);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s linear 0.8s;
+}
+
+.is-shrug .hand-left-shrug,
+.is-shrug .hand-right-shrug {
+    opacity: 1;
+    transform: none;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s;
+}
+
+/* ---------- hover zone: covers the boy and both shrug hands (x 442..1487, y 215..987) ---------- */
+
+.boy-hover-zone {
+    position: absolute;
+    left: 23.02%;
+    top: 19.67%;
+    width: 54.43%;
+    aspect-ratio: 1045 / 772;
+}
+
+/* ---------- buttons ---------- */
+
+.start-btn {
+    left: 50%;
+    top: 92.72%;
+    width: 8.18%;
+    padding: 0.68vw 0;
+    border: 0.052vw solid #000000;
+    border-radius: 1.77vw;
+    background: var(--yellow);
+    box-shadow: 0 0.052vw 0.029vw rgba(0, 0, 0, 0.14);
+    transform: translateX(-50%);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.is-shrug .start-btn {
+    transform: translateX(-50%) translateY(-4vw);
+}
+
+.start-label {
+    display: block;
+    font-family: "Baloo", sans-serif;
+    font-size: 2.083vw;
+    line-height: 2.083vw;
+    color: #fe5050;
+    white-space: nowrap;
+}
+
+
+/* ---------- stars ---------- */
+
+.star-1 {
+    left: 7.09%;
+    top: 59.06%;
+    width: 3.73%;
+}
+
+.star-2 {
+    left: 87.23%;
+    top: 41.44%;
+    width: 3.73%;
+}
+
+.star-3 {
+    left: 29.69%;
+    top: 6.14%;
+    width: 3.73%;
+}
+
+.star-4 {
+    left: 6.23%;
+    top: 53.99%;
+    width: 2.01%;
+}
+
+.star-5 {
+    left: 85.87%;
+    top: 33.48%;
+    width: 2.01%;
+}
+
+.star-6 {
+    left: 73.29%;
+    top: 76.01%;
+    width: 2.01%;
+}
+
+.star-7 {
+    left: 35.99%;
+    top: 7.61%;
+    width: 2.01%;
+}
+
+.is-shrug .star-1 {
+    left: 2.70%;
+    top: 63.17%;
+    width: 4.28%;
+}
+
+.is-shrug .star-2 {
+    left: 94.64%;
+    top: 42.97%;
+    width: 4.28%;
+}
+
+.is-shrug .star-3 {
+    left: 28.62%;
+    top: 2.48%;
+    width: 4.28%;
+}
+
+.is-shrug .star-4 {
+    left: 1.70%;
+    top: 57.37%;
+    width: 2.31%;
+}
+
+.is-shrug .star-5 {
+    left: 93.08%;
+    top: 33.83%;
+    width: 2.31%;
+}
+
+.is-shrug .star-6 {
+    left: 78.65%;
+    top: 82.63%;
+    width: 2.31%;
+}
+
+.is-shrug .star-7 {
+    left: 35.85%;
+    top: 4.15%;
+    width: 2.31%;
+}
+
+
+/* Pin the stage to the bottom (shared style.css anchors it to the top via
+   align-content:space-between); still scrolls normally when content is taller
+   than the viewport. */
+
+.main-container {
+    align-content: flex-end;
+}
+
+/* ---------- headline images for Hindi and Gujarati (same centres as the English words) ---------- */
+
+.headline-idont-hi {
+    left: 41.81%;
+    top: 43.32%;
+    width: 1.98%;
+    opacity: 0;
+}
+
+.is-shrug .headline-idont-hi {
+    left: 15.12%;
+    top: 36.31%;
+    width: 19.01%;
+    opacity: 1;
+}
+
+.headline-idont-gj {
+    left: 41.82%;
+    top: 43.55%;
+    width: 1.96%;
+    opacity: 0;
+}
+
+.is-shrug .headline-idont-gj {
+    left: 13.20%;
+    top: 38.60%;
+    width: 18.85%;
+    opacity: 1;
+}
+
+.headline-care-hi {
+    left: 56.83%;
+    top: 36.63%;
+    width: 3.07%;
+    opacity: 0;
+}
+
+.is-shrug .headline-care-hi {
+    left: 62.43%;
+    top: 25.78%;
+    width: 21%;
+    opacity: 1;
+}
+
+.headline-care-gj {
+    left: 57.14%;
+    top: 36.82%;
+    width: 2.45%;
+    opacity: 0;
+}
+
+.is-shrug .headline-care-gj {
+    left: 62.52%;
+    top: 24.10%;
+    width: 20.83%;
+    opacity: 1;
+}
+
+/* ---------- exit animation: clicking Start shrinks the boy and the oval and sucks them down into the bottom centre ---------- */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 100%;
+}
+
+.is-exiting .scene {
+    transform: translateY(8%) scale(0.02);
+    transition: transform 0.9s cubic-bezier(0.55, 0, 0.8, 0.35);
+}
+
+.is-exiting .boy-hover-zone,
+.is-exiting .start-btn {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-exiting .scene {
+        transition: none;
+    }
+}
