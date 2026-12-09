@@ -26,10 +26,9 @@ Start button is a link to `situations.html`. There is no back button.
 | File | Layer / use | Natural px |
 |---|---|---|
 | bg.png | orange swirls, full frame | 1920x1080 |
-| body.png | hoodie, identical in both states (left 660.8, top 629.3) | 578x452 |
-| face.png | the head, both states (left 751.5, top 248.8); tilts 5.3deg clockwise on hover | 410x465 |
-| lefthand.png / right.png | intro clapping hands (3:662 / 3:644) | 303x346 / 406x429 |
-| lefthover.png / righthover.png | shrug hands (3:852 / 3:834) | 361x321 / 418x392 |
+| body.png | boy body, same in both states (left 683, top 569.3, 547 wide) | 574x821 |
+| face.png | head, baked at the Frame 5 tilt (-4.53deg); intro rotates it +15.13deg | 430x422 |
+| hand-left.png / hand-right.png | one image per hand, rotated between states (intro -62.44 / 92.62deg, shrug 17.35 / -25.41deg) | 256x289 / 260x290 |
 | Idont.png / care.png | headline words (3:870 / 3:872) | 534x249 / 406x228 |
 | idonthi.png / carehi.png | Hindi headline (centred where the English words sit) | 365x322 / 500x322 |
 | idontgj.png / caregj.png | Gujarati headline | 362x278 / 400x292 |

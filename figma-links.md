@@ -10,18 +10,17 @@
 ## Frame Index
 
 ## [index].html
-| Frame | Node ID | Figma Link |
-|-------|---------|------------|
-| Frame 4 |  | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=3-591&m=dev |
-| Frame 5 |  | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=3-781&m=dev |
 
+| Frame   | Node ID | Figma Link                                                                                      |
+| ------- | ------- | ----------------------------------------------------------------------------------------------- |
+| Frame 4 |         | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=165-1589&m=dev |
+| Frame 5 |         | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=165-1624&m=dev |
 
 ## [situations].html
-| Frame | Node ID | Figma Link |
-|-------|---------|------------|
-| Frame 46 |  | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=85-1549&m=dev |
 
-
+| Frame    | Node ID | Figma Link                                                                                     |
+| -------- | ------- | ---------------------------------------------------------------------------------------------- |
+| Frame 46 |         | https://www.figma.com/design/ylnWTnbYY5dojszsW1yW1X/I-don%E2%80%99t-care?node-id=85-1549&m=dev |
 
 <!-- One row per frame.
      Node ID must match the node-id in the URL — e.g. a link ending
@@ -33,6 +32,7 @@
 ---
 
 ## How to Read Each Frame
+
 For every frame listed above, read ALL of the following from the Figma MCP
 local server using get_design_context / get_metadata:
 
@@ -62,27 +62,30 @@ Note: a layer positioned beyond the frame edge (e.g. `left: 2063px` in a
 ---
 
 ## Interaction Map
+
 > Fill after reading Figma. Drives click events and navigation.
 
-| Page | Layer Name | Interaction | Target | Animation |
-|------|------------|-------------|--------|-----------|
-|  | index | Start | click | situations.html | none |
-| index | boy (.boy-hover-zone) | hover in / out | add / remove body.is-shrug (Frame 3:591 <-> 3:781) | 0.8s ease |
+| Page  | Layer Name            | Interaction    | Target                                             | Animation       |
+| ----- | --------------------- | -------------- | -------------------------------------------------- | --------------- | ---- |
+|       | index                 | Start          | click                                              | situations.html | none |
+| index | boy (.boy-hover-zone) | hover in / out | add / remove body.is-shrug (Frame 3:591 <-> 3:781) | 0.8s ease       |
 
 ---
 
 ## Sliders
+
 > Fill when a page has a slider. Swiper.js only.
 
 | Page | Slider Layer | Slides (node ids) | Effect | Synced with |
-|------|--------------|-------------------|--------|-------------|
-|  |  |  |  |  |
+| ---- | ------------ | ----------------- | ------ | ----------- |
+|      |              |                   |        |             |
 
 ---
 
 ## Translations
+
 > Figma usually carries English only. Every visible text node needs all three.
 
 | Page | English | Hindi | Gujarati |
-|------|---------|-------|----------|
-|  |  |  |  |
+| ---- | ------- | ----- | -------- |
+|      |         |       |          |

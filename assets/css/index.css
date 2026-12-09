@@ -136,99 +136,104 @@ body {
 /* ---------- boy + hands ---------- */
 
 .boy-body {
-    left: 34.42%;
-    top: 62.78%;
-    width: 30.1%;
+    left: 35.57%;
+    top: 52.71%;
+    width: 28.49%;
 }
+
+/* Each part sits in its intro pose and swings to the shrug pose as ONE rotation
+   about a pivot (neck / shoulder), so it never drifts off the body. */
 
 .boy-face {
-    left: 39.14%;
-    top: 23.18%;
-    width: 21.35%;
-    transform-origin: 49.6% 100%;
+    left: 39.41%;
+    top: 14.26%;
+    width: 22.39%;
+    aspect-ratio: 429.953 / 421.983;
+    transform-origin: 46.45% 82.01%;
 }
 
-.hand-right-clap {
-    left: 44.73%;
-    top: 59.73%;
-    width: 21.15%;
+.boy-face-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transform: rotate(15.13deg);
 }
 
-.hand-left-clap {
-    left: 34.26%;
-    top: 58.90%;
-    width: 15.78%;
+.boy-hand {
+    width: 13.7%;
+    aspect-ratio: 263 / 335;
 }
 
-.hand-right-shrug {
-    left: 55.72%;
-    top: 56.81%;
-    width: 21.77%;
-    opacity: 0;
+.boy-hand-turn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    aspect-ratio: 263 / 335;
 }
 
-.hand-left-shrug {
-    left: 23.02%;
-    top: 62.93%;
-    width: 18.8%;
-    opacity: 0;
+.boy-hand img {
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.boy-hand-left {
+    left: 51.82%;
+    top: 45.05%;
+    transform-origin: 76.26% 94.42%;
+}
+
+.boy-hand-left .boy-hand-turn {
+    transform: rotate(-62.44deg);
+}
+
+.boy-hand-left img {
+    top: 11.36%;
+}
+
+.boy-hand-right {
+    left: 37.23%;
+    top: 50.79%;
+    transform-origin: -1.44% 75.96%;
+}
+
+.boy-hand-right .boy-hand-turn {
+    transform: rotate(92.62deg);
+}
+
+.boy-hand-right img {
+    top: 12.56%;
 }
 
 .is-shrug .boy-face {
-    transform: rotate(5.3deg);
+    transform: rotate(-15.13deg);
 }
 
-/* ---------- hands: wipe like windscreen wipers ----------
-   Each shrug hand starts in the intro pose (translated and rotated about its
-   sleeve) and swings to 0. The swap with the clap hand is a hard cut, no fade:
-   going in the clap hand hides at once; coming back it returns after the swing. */
-
-.hand-left-clap,
-.hand-right-clap {
-    transition: opacity 0s linear 0.8s;
+.is-shrug .boy-hand-left {
+    transform: rotate(79.79deg);
 }
 
-.is-shrug .hand-left-clap,
-.is-shrug .hand-right-clap {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0s;
+.is-shrug .boy-hand-right {
+    transform: rotate(-118.03deg);
 }
 
-.hand-left-shrug {
-    transform-origin: 81.3% 79.3%;
-    transform: rotate(85deg);
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s linear 0.8s;
-}
-
-.hand-right-shrug {
-    transform-origin: 29% 81.4%;
-    transform: rotate(-94deg);
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s linear 0.8s;
-}
-
-.is-shrug .hand-left-shrug,
-.is-shrug .hand-right-shrug {
-    opacity: 1;
-    transform: none;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s;
-}
-
-/* ---------- hover zone: covers the boy and both shrug hands (x 442..1487, y 215..987) ---------- */
+/* ---------- hover zone: covers the boy and both shrug hands ---------- */
 
 .boy-hover-zone {
     position: absolute;
-    left: 23.02%;
-    top: 19.67%;
-    width: 54.43%;
-    aspect-ratio: 1045 / 772;
+    left: 19.79%;
+    top: 18.3%;
+    width: 58.59%;
+    aspect-ratio: 1125 / 882;
 }
 
 /* ---------- buttons ---------- */
 
 .start-btn {
     left: 50%;
-    top: 92.72%;
+    top: 84.91%;
     width: 8.18%;
     padding: 0.68vw 0;
     border: 0.052vw solid #000000;
@@ -239,10 +244,6 @@ body {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-}
-
-.is-shrug .start-btn {
-    transform: translateX(-50%) translateY(-4vw);
 }
 
 .start-label {
