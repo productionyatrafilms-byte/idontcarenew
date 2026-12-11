@@ -231,8 +231,8 @@ var SETS = {
   surroundings: {
     label: { en: "IN THE SURROUNDINGS", hi: "आसपास में", gu: "આજુબાજુમાં" },
     folder: "surrounding",
-    media: "image",
-    ext: ".jpeg",
+    media: "video",
+    ext: ".mp4",
     count: 8,
     endLink: {
       href: "./pranam.html",

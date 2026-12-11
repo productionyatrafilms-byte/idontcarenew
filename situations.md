@@ -25,7 +25,7 @@ The frame also holds parked layers that are NOT built: the `ELIPS` + `BOY` copy 
 | File | Layer / use | Natural px |
 |---|---|---|
 | bg.png | page background swirls (`.page-bg`, outside the container) | 1920x1080 |
-| assets/videos/surrounding/N.jpeg, N.1.jpeg | the 8 In the surroundings situations — IMAGES, not videos (1376x768) | — |
+| assets/videos/surrounding/N.mp4, N.1.mp4 | the 8 In the surroundings situations — videos | — |
 | assets/videos/school/N.mp4, N.1.mp4 | the 4 At School situations (1..4) | — |
 | assets/videos/home/N.mp4 | question video for slide N (1..7), loops until answered | — |
 | assets/videos/home/N.1.mp4 | result video for slide N, plays once after the white cloud is clicked | — |
@@ -129,7 +129,7 @@ The side-tab labels and the card tab label are the very same text: they are both
 ### Content file: assets/js/data.js
 
 All JavaScript for the page is in ONE file, `assets/js/data.js` — the content first, then the logic (there is no `data.js` any more). The content part:
-`SETS.<home|school|surroundings>` = `label` {en,hi,gu}, `folder`, `media` (`video` or `image`), `ext` (`.mp4` / `.jpeg`), `count` and `situations[]`; the surroundings set uses `folder: "surrounding"` (images, 8 slides); each situation has `question`, `wrong` (grey cloud) and `correct` (white cloud), each as `{ en, hi, gu }`. `null` = text not provided yet (shows a placeholder).
+`SETS.<home|school|surroundings>` = `label` {en,hi,gu}, `folder`, `media` (`video` or `image`), `ext` (`.mp4` / `.jpeg`), `count` and `situations[]`; the surroundings set uses `folder: "surrounding"` (videos, 8 slides); each situation has `question`, `wrong` (grey cloud) and `correct` (white cloud), each as `{ en, hi, gu }`. `null` = text not provided yet (shows a placeholder).
 Hindi and Gujarati for the 7 home situations were written by Claude — please have a native speaker check them. The heading "N. Situation :" is `N. परिस्थिति :` / `N. પરિસ્થિતિ :` (in the logic part of data.js). School has no text yet.
 
 ### Page transition (Start on index.html -> situations.html)
@@ -169,6 +169,6 @@ Hindi and Gujarati for the 7 home situations were written by Claude — please h
 
 1. Question and answer text for situations 2, 3, 4, 5 and 7 (1 uses the text parked in the index frame, 6 is from Frame 46) — placeholders show until they are given.
 2. Should the question video (N.mp4) loop until answered (currently yes) and the result video (N.1.mp4) play once and hold the last frame (currently yes)?
-3. Surroundings are images for now (`assets/videos/surrounding/N.jpeg`, `N.1.jpeg`); when the videos arrive, set `media: "video"`, `ext: ".mp4"` in data.js and add N.mp4 / N.1.mp4 to that folder.
+3. Surroundings are videos (`assets/videos/surrounding/N.mp4`, `N.1.mp4`), like home and school.
 4. English question and answers for the 4 school situations (then Hindi and Gujarati can be added); home is fully translated.
 5. Does each slide change the question text, answers and tab, or only the picture?

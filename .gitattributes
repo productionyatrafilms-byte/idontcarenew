@@ -8,5 +8,6 @@
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 
-# stored as a normal file, not LFS
-assets/videos/pranam.mp4 -filter -diff -merge -text
+# videos are stored as normal files, not LFS
+assets/videos/**/*.mp4 -filter -diff -merge -text
+assets/videos/*.mp4 -filter -diff -merge -text
