@@ -52,16 +52,16 @@ var SETS = {
         },
         correct: {
           en: "All that is mine belongs to my Sister too. I’ll share it.",
-          hi: "जो कुछ मेरा है, वह मेरी बहन का भी है। मैं उसे बाँट दूँगा।",
+          hi: "जो कुछ मेरा है, वह मेरी बहन का भी है। मैं उसे भी दे दूँगा।",
           gu: "જે કંઈ મારું છે, તે મારી બહેનનું પણ છે. હું તે તેની સાથે વહેંચીશ.",
         },
       },
 
       {
         question: {
-          en: "Question : If you are watching TV and Dad (on phone - image) asks you to lower the volume, what would you do ?",
+          en: "Question : If you are watching TV and Dad (on phone - image) asks you to lower the volume, what \nwould you do ?",
           hi: "यदि आप टीवी देख रहे हैं और पिताजी (फ़ोन पर - छवि में) आपसे आवाज़ कम करने के लिए कहते हैं, तो आप क्या करेंगे ?",
-          gu: "જો તમે ટી.વી. જોઈ રહ્યા હો અને તમારા પપ્પા (ફોન પર - છબીમાં) તમને ટી.વી.નો અવાજ ધીમો કરવાનું કહે, તો તમે શું કરશો?",
+          gu: "જો તમે ટી.વી. જોઈ રહ્યા હો અને કોઈ દરવાજો ખખડાવે, તો તમે શું કરશો?",
         },
         wrong: {
           en: "I won’t lower the volume, else I’ll miss this fun.",
@@ -430,7 +430,9 @@ $(".situation-tab-label").html(
 /* the side tabs use the very same labels (SETS[set].label) as the card tab */
 $(".side-tab").each(function () {
   var label = SETS[$(this).data("set")].label;
-  $(this).find(".side-tab-label").html(tri(label.en, label.hi, label.gu));
+  $(this)
+    .find(".side-tab-label")
+    .html(tri(label.en, label.hi, label.gu));
 });
 /* the spans above were created after custom.js ran, so apply the saved language again */
 val(sessionStorage.getItem("lang") || "English");
@@ -608,7 +610,9 @@ function textHeight(el) {
 }
 
 function cloudTextFits(el) {
-  return textHeight(el) <= el.clientHeight && el.scrollWidth <= el.clientWidth + 1;
+  return (
+    textHeight(el) <= el.clientHeight && el.scrollWidth <= el.clientWidth + 1
+  );
 }
 
 /* A cloud is only wide enough in its middle band, so long answers shrink step by step
@@ -730,19 +734,24 @@ var endLink = SETS[currentSet].endLink;
 var $endLink = $();
 if (endLink) {
   $endLink = $(
-    '<a class="pranam-end-link" href="' + endLink.href + '">' +
+    '<a class="pranam-end-link" href="' +
+      endLink.href +
+      '">' +
       '<img src="./assets/images/arowAsset.png" alt="">' +
       '<span class="pranam-end-link-label">' +
-        tri(endLink.label.en, endLink.label.hi, endLink.label.gu) +
+      tri(endLink.label.en, endLink.label.hi, endLink.label.gu) +
       "</span>" +
-    "</a>",
+      "</a>",
   ).appendTo(".left-group");
   /* the label spans were created after custom.js ran, so apply the saved language */
   val(sessionStorage.getItem("lang") || "English");
 }
 
 function syncEndLink() {
-  $endLink.toggleClass("is-visible", swiper.activeIndex === SETS[currentSet].count - 1);
+  $endLink.toggleClass(
+    "is-visible",
+    swiper.activeIndex === SETS[currentSet].count - 1,
+  );
 }
 
 swiper.on("slideChange", syncEndLink);
