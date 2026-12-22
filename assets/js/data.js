@@ -633,11 +633,13 @@ $(document).on("click", "#language label", function () {
 
 function resetClouds() {
   clearTimeout(wrongTimer);
+  wrongStays = false;
   $(".cloud").removeClass("is-picked is-answered");
 }
 
 function startSituation(index) {
   answered = false;
+  showingResult = false;
   setLocked(true);
   resetClouds();
   renderSituation(index);
@@ -656,42 +658,66 @@ var wrongTimer = null;
 
 function revertWrong() {
   clearTimeout(wrongTimer);
+  wrongStays = false;
   $cloudWrong.removeClass("is-picked");
 }
 
-sounds.wrong.addEventListener("ended", revertWrong);
+/* after the right answer, a wrong pick stays red until the green cloud is picked again */
+var wrongStays = false;
 
+sounds.wrong.addEventListener("ended", function () {
+  if (!wrongStays) {
+    revertWrong();
+  }
+});
+
+/* the grey cloud stays clickable even after the right answer was picked */
 $cloudWrong.on("click", function () {
-  if (answered || $cloudWrong.hasClass("is-picked")) {
+  if ($cloudWrong.hasClass("is-picked")) {
     return;
   }
   $cloudWrong.addClass("is-picked");
   sounds.wrong.currentTime = 0;
   sounds.wrong.play();
   clearTimeout(wrongTimer);
-  wrongTimer = setTimeout(revertWrong, 1500);
+  if (answered) {
+    /* after the right answer, the wrong bubble stays red and brings back the other visual */
+    wrongStays = true;
+    $cloudCorrect.removeClass("is-picked is-answered");
+    showQuestionVideo(swiper.activeIndex);
+    showingResult = false;
+  } else {
+    wrongTimer = setTimeout(revertWrong, 1500);
+  }
 });
 
-$cloudCorrect.on("click", function () {
-  if (answered) {
-    return;
-  }
-  answered = true;
-  revertWrong();
-  $cloudCorrect.addClass("is-picked");
-  $(".cloud").addClass("is-answered");
-  sounds.correct.currentTime = 0;
-  sounds.correct.play();
+var showingResult = false;
 
-  var index = swiper.activeIndex;
+function showResultVideo(index) {
   var video = videos[index];
   setPreload(video, "auto");
   video.loop = true;
   video.src = mediaSrc(index, true);
   video.currentTime = 0;
   playVideo(video);
+  showingResult = true;
+}
 
-  setLocked(false);
+$cloudCorrect.on("click", function () {
+  if (answered && showingResult) {
+    return;
+  }
+  var firstTime = !answered;
+  answered = true;
+  revertWrong();
+  $cloudCorrect.addClass("is-picked");
+  $cloudCorrect.addClass("is-answered");
+  sounds.correct.currentTime = 0;
+  sounds.correct.play();
+  showResultVideo(swiper.activeIndex);
+  if (firstTime) {
+    setLocked(false);
+  }
 });
 
 swiper.on("slideChange", function () {
