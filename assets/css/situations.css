@@ -255,6 +255,29 @@ body {
   display: block;
 }
 
+/* idle clouds glow and swell softly so it is clear they can be clicked (the text stays still) */
+@keyframes cloud-glow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 0.3vw rgba(255, 214, 0, 0));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    filter: drop-shadow(0 0 1.1vw rgba(255, 214, 0, 1));
+  }
+}
+
+.cloud:not(.is-picked) .cloud-image-idle {
+  animation: cloud-glow 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud:not(.is-picked) .cloud-image-idle {
+    animation: none;
+  }
+}
+
 .cloud-white.is-answered {
   cursor: default;
 }

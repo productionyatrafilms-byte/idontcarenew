@@ -149,7 +149,7 @@ var SETS = {
     ],
   },
   school: {
-    label: { en: "AT SCHOOL", hi: "स्कूल में", gu: "શાળામાં" },
+    label: { en: "AT SCHOOL", hi: "स्कूल में", gu: "સ્કૂલમાં" },
     folder: "school",
     media: "video",
     ext: ".mp4",
@@ -212,7 +212,7 @@ var SETS = {
       {
         question: {
           en: "Question : If your friend gives you his/her book to study, what would you do ?",
-          hi: "यदि आपका मित्र आपको पढ़ने के लिए अपनी पुस्तक देता हें है, तो आप क्या करेंगे?",
+          hi: "यदि आपका मित्र आपको पढ़ने के लिए अपनी पुस्तक देता है, तो आप क्या करेंगे?",
           gu: "જો તમારો મિત્ર તમને ભણવા માટે તેની પુસ્તક આપે, તો તમે શું કરશો?",
         },
         wrong: {
